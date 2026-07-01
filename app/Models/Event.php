@@ -2,17 +2,26 @@
 
 namespace App\Models;
 
+use Nnjeim\World\Models\Country;
+use Nnjeim\World\Models\City;
+use Nnjeim\World\Models\State;
+
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Event extends Model
 {
 	/** @use HasFactory<\Database\Factories\EventFactory> */
 	use HasFactory;
+	use SoftDeletes;
 
 	protected $fillable = [
+		'name',
+		'location_name',
+		'street_address',
 		'start',
 		'end'
 	];
@@ -38,6 +47,21 @@ class Event extends Model
 	public function category(): BelongsTo
 	{
 		return $this->belongsto(EventCategory::class);
+	}
+
+	public function country(): BelongsTo
+	{
+		return $this->belongsto(Country::class);
+	}
+
+	public function state(): BelongsTo
+	{
+		return $this->belongsto(State::class);
+	}
+
+	public function city(): BelongsTo
+	{
+		return $this->belongsto(City::class);
 	}
 
 	public function subcategory(): BelongsTo

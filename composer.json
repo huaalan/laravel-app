@@ -16,7 +16,7 @@
         "laravel/sanctum": "^4.0",
         "laravel/tinker": "^2.10.1",
         "laravel/wayfinder": "^0.1.9",
-        "milenmk/laravel-locations": "^1.4",
+        "nnjeim/world": "^1.1",
         "propaganistas/laravel-phone": "^6.0",
         "tightenco/ziggy": "^2.0"
     },

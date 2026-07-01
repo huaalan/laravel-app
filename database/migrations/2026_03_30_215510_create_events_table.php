@@ -23,6 +23,10 @@ return new class extends Migration {
 		Schema::create('events', function (Blueprint $table) {
 			$table->id();
 			$table->timestamps();
+			$table->softDeletes();
+			$table->string('name');
+			$table->string('street_address')->nullable();
+			$table->string('location_name')->nullable();
 			$table->timestamp('start')->nullable();
 			$table->timestamp('end')->nullable();
 		});

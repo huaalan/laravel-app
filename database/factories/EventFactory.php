@@ -2,6 +2,7 @@
 
 namespace Database\Factories;
 
+use App\Models\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
@@ -17,7 +18,12 @@ class EventFactory extends Factory
     public function definition(): array
     {
         return [
-            //
+					'name' => fake()->sentence(),
+					'start' => fake()->dateTime(),
+					'end' => fake()->dateTime(),
+					'location_name' => fake()->optional()->company(),
+					'street_address' => fake()->streetAddress(),
+					'owner_id' => User::inRandomOrder()->first()->id,
         ];
     }
 }

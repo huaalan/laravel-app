@@ -2,6 +2,10 @@
 
 namespace App\Models;
 
+use Nnjeim\World\Models\Country;
+use Nnjeim\World\Models\City;
+use Nnjeim\World\Models\State;
+
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -9,7 +13,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Laravel\Fortify\TwoFactorAuthenticatable;
-use Milenmk\LaravelLocations\Models\Country;
+
 use App\Enums\Gender;
 
 class User extends Authenticatable
@@ -64,6 +68,16 @@ class User extends Authenticatable
 	public function country(): BelongsTo
 	{
 		return $this->belongsto(Country::class);
+	}
+
+	public function state(): BelongsTo
+	{
+		return $this->belongsto(State::class);
+	}
+
+	public function city(): BelongsTo
+	{
+		return $this->belongsto(City::class);
 	}
 
 	public function events(): HasMany

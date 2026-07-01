@@ -3,6 +3,8 @@
 use App\Http\Controllers\ProfileController;
 use Illuminate\Foundation\Application;
 use Illuminate\Support\Facades\Route;
+use App\Models\Event;
+
 use Inertia\Inertia;
 
 Route::get('/', function () {
@@ -17,6 +19,20 @@ Route::get('/', function () {
 Route::get('/dashboard', function () {
     return Inertia::render('Dashboard');
 })->middleware(['auth', 'verified'])->name('dashboard');
+
+Route::get('/events', function() {
+	return Inertia::render('EventList', [
+	'events' => Event::all()->map(function ($event){
+		return [
+			'id' => $event->id,
+			'name' => $event->name,
+			'start' => $event->start,
+			'end' => $event->end,
+			'locationName' => $event->location_name
+		];
+	})
+	]);
+})->middleware(['auth', 'verified'])->name('events');
 
 Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
