@@ -3,7 +3,7 @@
 namespace Database\Seeders;
 
 use App\Models\Event;
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
+use App\Models\User;
 use Illuminate\Database\Seeder;
 
 class EventSeeder extends Seeder
@@ -13,6 +13,8 @@ class EventSeeder extends Seeder
      */
     public function run(): void
     {
-        Event::factory(10)->create();
+				User::first(); //make sure User has existing records
+        Event::factory(10)
+				->create();
     }
 }

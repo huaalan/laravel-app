@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Api;
 
 use App\Models\Event;
+use App\Services\EventService;
 use Illuminate\Http\Request;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
@@ -11,12 +12,14 @@ use App\Http\Resources\EventResource;
 
 class EventController extends Controller
 {
+	public function __construct(protected EventService $eventService){}
 	/**
 	 * Display a listing of the resource.
 	 */
 	public function index(): AnonymousResourceCollection
 	{
-		return EventResource::collection(Event::all());
+		$events = $this->eventService->getAllEvents();
+		return EventResource::collection($events);
 	}
 
 	/**
@@ -33,7 +36,7 @@ class EventController extends Controller
 			'start' => 'required',
 			'end' => 'required'
 		]);
-		$event = Event::create($validated);
+		$event = $this->eventService->createEvent($validated);
 		return (new EventResource($event))
 		->response()
 		->setStatusCode(201);
@@ -53,7 +56,7 @@ class EventController extends Controller
 	public function update(Request $request, Event $event): EventResource
 	{
 		$validated = $request->validate([]);
-		$event->update($validated);
+		$this->eventService->updateEvent($event, $validated);
 		return new EventResource($event);
 	}
 
@@ -62,7 +65,7 @@ class EventController extends Controller
 	 */
 	public function destroy(Event $event): JsonResponse
 	{
-		$event->delete();
+		$this->eventService->deleteEvent($event);
 		return response()->json([
 			'message' => 'Event deleted'
 		], 204);

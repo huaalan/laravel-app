@@ -34,7 +34,7 @@ const customTheme = createTheme({
     "hovered": "hover:bg-gray-50 dark:hover:bg-gray-600",
     "striped": "odd:bg-white even:bg-gray-50 odd:dark:bg-gray-800 even:dark:bg-gray-700"
   }
-})
+});
 
 export default function EventList({ events }) {
 	return (
@@ -47,44 +47,48 @@ export default function EventList({ events }) {
 		>
 			<Head title="Events" />
 			<ThemeProvider theme={customTheme}>
-			<div className="overflow-x-auto">
-				<Table hoverable>
-					<TableHead>
-						<TableRow>
-							<TableHeadCell>Event Name</TableHeadCell>
-							<TableHeadCell>Start</TableHeadCell>
-							<TableHeadCell>End</TableHeadCell>
-							<TableHeadCell>Location</TableHeadCell>
-							<TableHeadCell>
-								<span className="sr-only">Edit</span>
-							</TableHeadCell>
-						</TableRow>
-					</TableHead>
-					<TableBody className="divide-y">
-						{events.map((event) => (
-							<TableRow
-								key={event.id}
-								className="bg-white dark:border-gray-700 dark:bg-gray-800"
-							>
-								<TableCell className="whitespace-nowrap font-medium text-gray-900 dark:text-white">
-									{event.name}
-								</TableCell>
-								<TableCell>{event.start}</TableCell>
-								<TableCell>{event.end}</TableCell>
-								<TableCell>{event.locationName}</TableCell>
-								<TableCell>
-									<a
-										href="#"
-										className="text-primary-600 dark:text-primary-500 font-medium hover:underline"
+				<div className="overflow-x-auto py-12">
+					<div className="mx-auto max-w-7xl sm:px-6 lg:px-8">
+						<Table hoverable>
+							<TableHead>
+								<TableRow>
+									<TableHeadCell>Event Name</TableHeadCell>
+									<TableHeadCell>Start</TableHeadCell>
+									<TableHeadCell>End</TableHeadCell>
+									<TableHeadCell>Location</TableHeadCell>
+									<TableHeadCell>
+										<span className="sr-only">Edit</span>
+									</TableHeadCell>
+								</TableRow>
+							</TableHead>
+							<TableBody className="divide-y">
+								{events.map((event) => (
+									<TableRow
+										key={event.id}
+										className="bg-white dark:border-gray-700 dark:bg-gray-800"
 									>
-										Edit
-									</a>
-								</TableCell>
-							</TableRow>
-						))}
-					</TableBody>
-				</Table>
-			</div>
+										<TableCell className="whitespace-nowrap font-medium text-gray-900 dark:text-white">
+											{event.name}
+										</TableCell>
+										<TableCell>{event.start}</TableCell>
+										<TableCell>{event.end}</TableCell>
+										<TableCell>
+											{event.location_name}
+										</TableCell>
+										<TableCell>
+											<a
+												href={event.view_url}
+												className="text-primary-600 dark:text-primary-500 font-medium hover:underline"
+											>
+												View
+											</a>
+										</TableCell>
+									</TableRow>
+								))}
+							</TableBody>
+						</Table>
+					</div>
+				</div>
 			</ThemeProvider>
 		</AuthenticatedLayout>
 	);

@@ -1,9 +1,9 @@
 <?php
 
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\Web\EventController;
 use Illuminate\Foundation\Application;
 use Illuminate\Support\Facades\Route;
-use App\Models\Event;
 
 use Inertia\Inertia;
 
@@ -20,19 +20,14 @@ Route::get('/dashboard', function () {
     return Inertia::render('Dashboard');
 })->middleware(['auth', 'verified'])->name('dashboard');
 
-Route::get('/events', function() {
-	return Inertia::render('EventList', [
-	'events' => Event::all()->map(function ($event){
-		return [
-			'id' => $event->id,
-			'name' => $event->name,
-			'start' => $event->start,
-			'end' => $event->end,
-			'locationName' => $event->location_name
-		];
-	})
-	]);
-})->middleware(['auth', 'verified'])->name('events');
+
+Route::get('/events', [EventController::class, 'index'])->name('events.index');
+Route::get('/events/create', [EventController::class, 'create'])->name('events.create');
+Route::get('/events/{event}', [EventController::class, 'show'])->name('events.show');
+Route::get('/events/{event}/edit', [EventController::class, 'edit'])->name('events.edit');
+Route::patch('/events/{event}', [EventController::class, 'update'])->name('events.update');
+Route::delete('/events/{event}', [EventController::class, 'delete'])->name('events.delete');
+
 
 Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
