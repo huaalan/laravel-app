@@ -5,9 +5,6 @@ namespace App\Http\Controllers\Web;
 use App\Services\EventService;
 use App\Http\Controllers\Controller;
 use App\Models\Event;
-use Nnjeim\World\Models\City;
-use Nnjeim\World\Models\Country;
-use Nnjeim\World\Models\State;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
 
@@ -54,6 +51,11 @@ class EventController extends Controller
 		$event->loadMissing(['city', 'state', 'country']);
 		return Inertia::render('EventView', [
 			'event' => $event,
+			'breadcrumbs' => [
+			['title' => 'Dashboard', 'href' => route('dashboard')],
+			['title' => 'Events', 'href' => route('events.index')],
+			['title' => $event->name, 'href' => null], // Current page has no link
+			]
 		]);
 	}
 
@@ -71,7 +73,7 @@ class EventController extends Controller
 	public function update(Request $request, Event $event)
 	{
 		//
-		return redirect()->route('/');
+		return redirect()->route('dashboard');
 	}
 
 	/**
@@ -80,6 +82,6 @@ class EventController extends Controller
 	public function destroy(Event $event)
 	{
 		//
-		return redirect()->route('/');
+		return redirect()->route('dashboard');
 	}
 }

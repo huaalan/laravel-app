@@ -1,3 +1,4 @@
+import { Breadcrumbs } from '@/components/breadcrumbs';
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout';
 import { Head } from '@inertiajs/react';
 import { Button, Card, createTheme, ThemeProvider } from 'flowbite-react';
@@ -14,13 +15,14 @@ const customTheme = createTheme({
   }
 });
 
-export default function EventView({ event }) {
+export default function EventView({ event, breadcrumbs }) {
 	return (
 		<AuthenticatedLayout
 			header={
 				<h2 className="text-xl font-semibold leading-tight text-gray-800 dark:text-gray-200">
-					Event
+					<Breadcrumbs breadcrumbs={breadcrumbs}/>
 				</h2>
+				
 			}
 		>
 			<Head title="Event" />
