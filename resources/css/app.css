@@ -1,3 +1,16 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import 'tailwindcss';
+@import 'flowbite-react/plugin/tailwindcss';
+@import 'shadcn/tailwind.css';
+@source '../../.flowbite-react/class-list.json';
+
+/* Apply to root to force layout stability */
+html {
+    scrollbar-gutter: stable;
+    overflow-y: auto;
+}
+
+/* Fallback protection for elements utilizing fixed positions */
+/* .fixed-element-fix {
+    width: 100%;
+    left: 0;
+} */

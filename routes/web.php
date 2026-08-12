@@ -8,31 +8,69 @@ use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
 
 Route::get('/', function () {
-    return Inertia::render('Welcome', [
-        'canLogin' => Route::has('login'),
-        'canRegister' => Route::has('register'),
-        'laravelVersion' => Application::VERSION,
-        'phpVersion' => PHP_VERSION,
-    ]);
-});
+	return Inertia::render('Welcome', [
+		'canLogin' => Route::has('login'),
+		'canRegister' => Route::has('register'),
+		'laravelVersion' => Application::VERSION,
+		'phpVersion' => PHP_VERSION,
+	]);
+})
+	->name('home');
 
 Route::get('/dashboard', function () {
-    return Inertia::render('Dashboard');
-})->middleware(['auth', 'verified'])->name('dashboard');
-
-
-
+	return Inertia::render('Dashboard', [
+		'breadcrumbs' => session('app_breadcrumbs', [])
+	]);
+})
+	->middleware(['auth', 'verified'])
+	->name('dashboard')
+	->defaults('crumb', [
+		'title' => 'Dashboard',
+		'parent' => 'home'
+	]);
 
 Route::middleware('auth')->group(function () {
-Route::get('/events', [EventController::class, 'index'])->name('events.index');
-Route::get('/events/{event}', [EventController::class, 'show'])->name('events.show');
-		Route::get('/events/create', [EventController::class, 'create'])->name('events.create');
-		Route::get('/events/{event}/edit', [EventController::class, 'edit'])->name('events.edit');
-		Route::patch('/events/{event}', [EventController::class, 'update'])->name('events.update');
-		Route::delete('/events/{event}', [EventController::class, 'delete'])->name('events.delete');
-    Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
-    Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
-    Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
+	Route::get('/events', [EventController::class, 'index'])
+		->name('events.index')
+		->defaults('crumb', [
+			'title' => 'Events',
+			'parent' => 'dashboard',
+		]);
+
+	Route::get('/events/{event}', [EventController::class, 'show'])
+		->name('events.show')
+		->defaults('crumb', [
+			'title' => 'Event Details',
+			'parent' => 'events.index',
+		]);
+
+	Route::get('/events/create', [EventController::class, 'create'])->name(
+		'events.create',
+	);
+
+	Route::get('/events/{event}/edit', [EventController::class, 'edit'])->name(
+		'events.edit',
+	);
+
+	Route::patch('/events/{event}', [EventController::class, 'update'])->name(
+		'events.update',
+	);
+
+	Route::delete('/events/{event}', [EventController::class, 'delete'])->name(
+		'events.delete',
+	);
+
+	Route::get('/profile', [ProfileController::class, 'edit'])->name(
+		'profile.edit',
+	);
+
+	Route::patch('/profile', [ProfileController::class, 'update'])->name(
+		'profile.update',
+	);
+
+	Route::delete('/profile', [ProfileController::class, 'destroy'])->name(
+		'profile.destroy',
+	);
 });
 
-require __DIR__.'/auth.php';
+require __DIR__ . '/auth.php';

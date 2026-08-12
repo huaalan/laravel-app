@@ -1,70 +1,64 @@
 import { Breadcrumbs } from '@/components/breadcrumbs';
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout';
 import { Head } from '@inertiajs/react';
-import { Button, Card, createTheme, ThemeProvider } from 'flowbite-react';
+import { List, ListItem, Button, Card, createTheme, ThemeProvider } from 'flowbite-react';
 
 const customTheme = createTheme({
-	"root": {
-    "base": "flex rounded-lg border border-gray-200 bg-white shadow-md dark:border-gray-700 dark:bg-gray-800",
-    "children": "flex h-full flex-col justify-center gap-4 p-6",
-    "horizontal": {
-      "off": "flex-col",
-      "on": "flex-col md:max-w-xl md:flex-row"
-    },
-    "href": "hover:bg-gray-100 dark:hover:bg-gray-700"
-  }
+	list: {
+		color: {
+			primary: "text-gray-900 dark:text-white"
+		}
+	}
 });
 
 export default function EventView({ event, breadcrumbs }) {
+
 	return (
-		<AuthenticatedLayout
-			header={
-				<h2 className="text-xl font-semibold leading-tight text-gray-800 dark:text-gray-200">
-					<Breadcrumbs breadcrumbs={breadcrumbs}/>
-				</h2>
-				
-			}
-		>
-			<Head title="Event" />
-			<ThemeProvider theme={customTheme}>
-				<div className="overflow-x-auto py-12">
+		<ThemeProvider theme={customTheme}>
+			<AuthenticatedLayout
+				header={
+					<h2 className="text-xl font-semibold leading-tight text-gray-800 dark:text-gray-200">
+						<Breadcrumbs breadcrumbs={breadcrumbs} />
+					</h2>
+				}
+			>
+				<Head title="Event" />
+				<div className="py-12 scrollbar-gutter-stable">
 					<div className="mx-auto max-w-7xl sm:px-6 lg:px-8">
-						<Card className="max-w-sm">
-							<form className="flex flex-col gap-4">
-								<div>
-									<div className="mb-2 block">
-										{event.name}
-									</div>
-									<div className="mb-2 block">
+						<div className="overflow-hidden bg-white shadow-sm sm:rounded-lg dark:bg-gray-800">
+							<div className="p-6 text-gray-900 dark:text-gray-100">
+								<h2 className="text-gray-900 dark:text-white">
+									{event.name}
+								</h2>
+								<List className="my-7 space-y-5">
+									<ListItem color="primary" className="flex space-x-3">
 										{event.start}
-									</div>
-									<div className="mb-2 block">
+									</ListItem>
+									<ListItem color="primary" className="flex space-x-3">
 										{event.end}
-									</div>
-									<div className="mb-2 block">
+									</ListItem>
+									<ListItem color="primary" className="flex space-x-3">
 										{event.location_name}
-									</div>
-								</div>
-								<div>
-									<div className="mb-2 block">
+									</ListItem>
+									<ListItem color="primary" className="flex space-x-3">
 										{event.street_address}
-									</div>
-									<div className="mb-2 block">
+									</ListItem>
+									<ListItem color="primary" className="flex space-x-3">
 										{event.city.name}
-									</div>
-									<div className="mb-2 block">
+									</ListItem>
+									<ListItem color="primary" className="flex space-x-3">
 										{event.state.name}
-									</div>
-									<div className="mb-2 block">
+									</ListItem>
+									<ListItem color="primary" className="flex space-x-3">
 										{event.country.name}
-									</div>
-								</div>
-								<Button type="submit">Edit</Button>
-							</form>
-						</Card>
+									</ListItem>
+								</List>
+								<Button type="button">Edit</Button>
+							</div>
+						</div>
 					</div>
 				</div>
-			</ThemeProvider>
-		</AuthenticatedLayout>
+			</AuthenticatedLayout>
+		</ThemeProvider>
 	);
 }

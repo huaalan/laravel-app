@@ -19,11 +19,13 @@ class EventController extends Controller
 	public function index()
 	{
 		$events = $this->eventService->getAllEvents();
+		$breadcrumbs = session('app_breadcrumbs', []);
 		return Inertia::render('EventList', [
 			'events' => $events->map(function ($event) {
 				$event->view_url = route('events.show', $event);
 				return $event;
-			})
+			}),
+			'breadcrumbs' => $breadcrumbs
 		]);
 	}
 
@@ -49,13 +51,11 @@ class EventController extends Controller
 	public function show(Event $event)
 	{
 		$event->loadMissing(['city', 'state', 'country']);
+		$breadcrumbs = session('app_breadcrumbs', []);
+		$breadcrumbs[count($breadcrumbs) - 1][ 'title' ] = $event->name;
 		return Inertia::render('EventView', [
 			'event' => $event,
-			'breadcrumbs' => [
-			['title' => 'Dashboard', 'href' => route('dashboard')],
-			['title' => 'Events', 'href' => route('events.index')],
-			['title' => $event->name, 'href' => null], // Current page has no link
-			]
+			'breadcrumbs' => $breadcrumbs
 		]);
 	}
 
