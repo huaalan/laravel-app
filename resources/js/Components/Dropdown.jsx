@@ -37,7 +37,7 @@ const Trigger = ({ children }) => {
 
 const Content = ({
     align = 'right',
-    width = '48',
+    width = 'flex',
     contentClasses = 'py-1 bg-white dark:bg-gray-700',
     children,
 }) => {
@@ -69,12 +69,12 @@ const Content = ({
                 leaveTo="opacity-0 scale-95"
             >
                 <div
-                    className={`absolute z-50 mt-2 rounded-md shadow-lg ${alignmentClasses} ${widthClasses}`}
+                    className={`absolute z-50 mt-2 shadow-lg ${alignmentClasses} ${widthClasses}`}
                     onClick={() => setOpen(false)}
                 >
                     <div
                         className={
-                            `rounded-md ring-1 ring-black ring-opacity-5 ` +
+                            `ring-1 ring-black ring-opacity-5 ` +
                             contentClasses
                         }
                     >

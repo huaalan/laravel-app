@@ -1,64 +1,98 @@
 import { Breadcrumbs } from '@/components/breadcrumbs';
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout';
 import { Head } from '@inertiajs/react';
-import { List, ListItem, Button, Card, createTheme, ThemeProvider } from 'flowbite-react';
+import { Button } from '@/components/ui/button';
+import { Field, FieldLabel } from '@/components/ui/field';
+import { Separator } from '@/components/ui/separator';
 
-const customTheme = createTheme({
-	list: {
-		color: {
-			primary: "text-gray-900 dark:text-white"
-		}
-	}
-});
 
 export default function EventView({ event, breadcrumbs }) {
 
 	return (
-		<ThemeProvider theme={customTheme}>
-			<AuthenticatedLayout
-				header={
-					<h2 className="text-xl font-semibold leading-tight text-gray-800 dark:text-gray-200">
-						<Breadcrumbs breadcrumbs={breadcrumbs} />
-					</h2>
-				}
-			>
-				<Head title="Event" />
-				<div className="py-12 scrollbar-gutter-stable">
-					<div className="mx-auto max-w-7xl sm:px-6 lg:px-8">
-						<div className="overflow-hidden bg-white shadow-sm sm:rounded-lg dark:bg-gray-800">
-							<div className="p-6 text-gray-900 dark:text-gray-100">
-								<h2 className="text-gray-900 dark:text-white">
-									{event.name}
-								</h2>
-								<List className="my-7 space-y-5">
-									<ListItem color="primary" className="flex space-x-3">
+		<AuthenticatedLayout
+			header={
+				<h2>
+					<Breadcrumbs breadcrumbs={breadcrumbs} />
+				</h2>
+			}
+		>
+			<Head title="Event" />
+
+			<div className="py-12 scrollbar-gutter-stable">
+				<div className="mx-auto max-w-7xl sm:px-6 lg:px-8">
+					<div className="flex w-full justify-between p-1 bg-card">
+						<div className="flex gap-1">
+							<Button type="button">Create</Button>
+						</div>
+						<div>
+							<Button type="button" variant="secondary">Edit</Button>
+							<Button type="button" variant="destructive">Delete</Button>
+						</div>
+					</div>
+					<div className="overflow-hidden bg-secondary shadow-sm">
+						<div className="p-4 text-secondary-foreground">
+							<h1 className="text-3xl">
+								{event.name}
+							</h1>
+							<ul className="my-7 space-y-5">
+								<li className="flex space-x-3">
+									<Field>
+										<FieldLabel htmlFor="start" className="text-muted-foreground">
+											Start
+										</FieldLabel>
 										{event.start}
-									</ListItem>
-									<ListItem color="primary" className="flex space-x-3">
+									</Field>
+									<Separator orientation='vertical' />
+									<Field>
+										<FieldLabel htmlFor="end" className="text-muted-foreground">
+											End
+										</FieldLabel>
 										{event.end}
-									</ListItem>
-									<ListItem color="primary" className="flex space-x-3">
+									</Field>
+								</li>
+								<li className="flex space-x-3">
+									<Field>
+										<FieldLabel htmlFor="locationName" className="text-muted-foreground">
+											Location
+										</FieldLabel>
 										{event.location_name}
-									</ListItem>
-									<ListItem color="primary" className="flex space-x-3">
+									</Field>
+								</li>
+								<li className="flex space-x-3">
+									<Field>
+										<FieldLabel htmlFor="streetAddress" className="text-muted-foreground">
+											Street Address
+										</FieldLabel>
 										{event.street_address}
-									</ListItem>
-									<ListItem color="primary" className="flex space-x-3">
+									</Field>
+								</li>
+								<li className="flex space-x-3">
+									<Field>
+										<FieldLabel htmlFor="cityName" className="text-muted-foreground">
+											City
+										</FieldLabel>
 										{event.city.name}
-									</ListItem>
-									<ListItem color="primary" className="flex space-x-3">
+									</Field>
+									<Separator orientation='vertical' />
+									<Field>
+										<FieldLabel htmlFor="stateName" className="text-muted-foreground">
+											State
+										</FieldLabel>
 										{event.state.name}
-									</ListItem>
-									<ListItem color="primary" className="flex space-x-3">
+									</Field>
+									<Separator orientation='vertical' />
+									<Field>
+										<FieldLabel htmlFor="countryName" className="text-muted-foreground">
+											Country
+										</FieldLabel>
 										{event.country.name}
-									</ListItem>
-								</List>
-								<Button type="button">Edit</Button>
-							</div>
+									</Field>
+								</li>
+							</ul>
 						</div>
 					</div>
 				</div>
-			</AuthenticatedLayout>
-		</ThemeProvider>
+			</div>
+		</AuthenticatedLayout>
 	);
 }

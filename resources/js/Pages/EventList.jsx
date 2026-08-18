@@ -5,70 +5,52 @@ import {
 	Table,
 	TableBody,
 	TableCell,
+	TableHeader,
 	TableHead,
-	TableHeadCell,
 	TableRow,
-	createTheme,
-	ThemeProvider,
-} from 'flowbite-react';
+} from '@/components/ui/table'
+import { Button } from '@/components/ui/button';
 
-const customTheme = createTheme({
-	"root": {
-    "base": "w-full text-left text-sm text-gray-500 dark:text-gray-400",
-    "shadow": "absolute left-0 top-0 -z-10 h-full w-full rounded-lg bg-white drop-shadow-md dark:bg-black",
-    "wrapper": "relative"
-  },
-  "body": {
-    "base": "group/body",
-    "cell": {
-      "base": "px-6 py-4 group-first/body:group-first/row:first:rounded-tl-lg group-first/body:group-first/row:last:rounded-tr-lg group-last/body:group-last/row:first:rounded-bl-lg group-last/body:group-last/row:last:rounded-br-lg"
-    }
-  },
-  "head": {
-    "base": "group/head text-xs uppercase text-gray-700 dark:text-gray-400",
-    "cell": {
-      "base": "bg-gray-50 px-6 py-3 group-first/head:first:rounded-tl-lg group-first/head:last:rounded-tr-lg dark:bg-gray-700"
-    }
-  },
-  "row": {
-    "base": "group/row",
-    "hovered": "hover:bg-gray-50 dark:hover:bg-gray-600",
-    "striped": "odd:bg-white even:bg-gray-50 odd:dark:bg-gray-800 even:dark:bg-gray-700"
-  }
-});
-
-export default function EventList({ events }) {
+export default function EventList({ events, breadcrumbs }) {
 	return (
 		<AuthenticatedLayout
 			header={
-				<h2 className="text-xl font-semibold leading-tight text-gray-800 dark:text-gray-200">
+				<h2>
 					<Breadcrumbs breadcrumbs={breadcrumbs} />
 				</h2>
 			}
 		>
-			<Head title="Events" />
+			<Head title="Events List" />
 
-			<div className="py-12">
-				<div className="mx-auto max-w-7xl sm:px-6 lg:px-8">
-						<Table hoverable>
-								<TableHead>
-								<TableRow>
-									<TableHeadCell>Event Name</TableHeadCell>
-									<TableHeadCell>Start</TableHeadCell>
-									<TableHeadCell>End</TableHeadCell>
-									<TableHeadCell>Location</TableHeadCell>
-									<TableHeadCell>
+			<div className="py-6">
+
+				<div className="mx-auto max-w-7xl sm:p-4 lg:p-6 bg-card">
+					<div className="flex w-full justify-between p-1 bg-card">
+						<div className="flex gap-1">
+						</div>
+						<div>
+							<Button type="button">Create</Button>
+						</div>
+					</div>
+					<Table className="w-full">
+						<TableHeader className="bg-primary">
+							<TableRow >
+								<TableHead className="text-primary-foreground border-x">Event Name</TableHead>
+								<TableHead className="text-primary-foreground border-x">Start</TableHead>
+								<TableHead className="text-primary-foreground border-x">End</TableHead>
+								<TableHead className="text-primary-foreground border-x">Location</TableHead>
+								<TableHead className="text-primary-foreground border-x">
 									<span className="sr-only">Edit</span>
-									</TableHeadCell>
+								</TableHead>
 							</TableRow>
-							</TableHead>
+						</TableHeader>
 						<TableBody className="divide-y">
 							{events.map((event) => (
 								<TableRow
 									key={event.id}
-									className="bg-white dark:border-gray-700 dark:bg-gray-800"
+									className="bg-secondary"
 								>
-									<TableCell className="whitespace-nowrap font-medium text-gray-900 dark:text-white">
+									<TableCell className="whitespace-nowrap font-medium text-secondary-foreground">
 										{event.name}
 									</TableCell>
 									<TableCell>{event.start}</TableCell>
