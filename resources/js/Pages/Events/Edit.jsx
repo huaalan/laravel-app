@@ -1,18 +1,34 @@
-import { Breadcrumbs } from '@/components/breadcrumbs';
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout';
-import { Head } from '@inertiajs/react';
+import { Head, useForm } from '@inertiajs/react';
 import { Button } from '@/components/ui/button';
 import { Field, FieldLabel } from '@/components/ui/field';
 import { Separator } from '@/components/ui/separator';
 
 
-export default function EventView({ event, breadcrumbs }) {
+export default function EventEdit({ event }) {
+
+	const { data, setData, post, processing, errors } = useForm({
+		name: event.name || '',
+		start: event.start,
+		end: event.end,
+		location_name: event.location_name || '',
+		street_address: event.street_address || '',
+		city: event.city.name || '',
+		state: event.state.name || '',
+		country: event.country.name || ''
+	});
+
+	const handleSubmit = (e) => {
+		e.preventDefault();
+		post(route('events.update', event.id));
+	};
+
 
 	return (
 		<AuthenticatedLayout
 			header={
-				<h2>
-					<Breadcrumbs breadcrumbs={breadcrumbs} />
+				<h2 className="text-sm">
+					Edit Event
 				</h2>
 			}
 		>
@@ -22,17 +38,18 @@ export default function EventView({ event, breadcrumbs }) {
 				<div className="mx-auto max-w-7xl sm:px-6 lg:px-8">
 					<div className="flex w-full justify-between p-1 bg-card">
 						<div className="flex gap-1">
-							<Button type="button">Create</Button>
 						</div>
 						<div>
-							<Button type="button" variant="secondary">Edit</Button>
-							<Button type="button" variant="destructive">Delete</Button>
+							<Button type="submit" variant="primary" disabled={processing}>
+								{processing ? 'Saving...' : 'Save'}
+							</Button>
+							<Button type="button" variant="secondary" onClick={() => window.history.back()}>Cancel</Button>
 						</div>
 					</div>
 					<div className="overflow-hidden bg-secondary shadow-sm">
 						<div className="p-4 text-secondary-foreground">
 							<h1 className="text-3xl">
-								{event.name}
+								{data.name}
 							</h1>
 							<ul className="my-7 space-y-5">
 								<li className="flex space-x-3">
@@ -40,14 +57,14 @@ export default function EventView({ event, breadcrumbs }) {
 										<FieldLabel htmlFor="start" className="text-muted-foreground">
 											Start
 										</FieldLabel>
-										{event.start}
+										{data.start}
 									</Field>
 									<Separator orientation='vertical' />
 									<Field>
 										<FieldLabel htmlFor="end" className="text-muted-foreground">
 											End
 										</FieldLabel>
-										{event.end}
+										{data.end}
 									</Field>
 								</li>
 								<li className="flex space-x-3">
@@ -55,7 +72,7 @@ export default function EventView({ event, breadcrumbs }) {
 										<FieldLabel htmlFor="locationName" className="text-muted-foreground">
 											Location
 										</FieldLabel>
-										{event.location_name}
+										{data.location_name}
 									</Field>
 								</li>
 								<li className="flex space-x-3">
@@ -63,7 +80,7 @@ export default function EventView({ event, breadcrumbs }) {
 										<FieldLabel htmlFor="streetAddress" className="text-muted-foreground">
 											Street Address
 										</FieldLabel>
-										{event.street_address}
+										{data.street_address}
 									</Field>
 								</li>
 								<li className="flex space-x-3">
@@ -71,21 +88,21 @@ export default function EventView({ event, breadcrumbs }) {
 										<FieldLabel htmlFor="cityName" className="text-muted-foreground">
 											City
 										</FieldLabel>
-										{event.city.name}
+										{data.city}
 									</Field>
 									<Separator orientation='vertical' />
 									<Field>
 										<FieldLabel htmlFor="stateName" className="text-muted-foreground">
 											State
 										</FieldLabel>
-										{event.state.name}
+										{data.state}
 									</Field>
 									<Separator orientation='vertical' />
 									<Field>
 										<FieldLabel htmlFor="countryName" className="text-muted-foreground">
 											Country
 										</FieldLabel>
-										{event.country.name}
+										{data.country}
 									</Field>
 								</li>
 							</ul>

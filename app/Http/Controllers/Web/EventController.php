@@ -24,7 +24,7 @@ class EventController extends Controller
 
 		$breadcrumbs = session('app_breadcrumbs', []);
 
-		return Inertia::render('EventList', [
+		return Inertia::render('Events/Index', [
 			'events' => $events->map(
 				function ($event) {
 					$event->view_url = route('events.show', $event);
@@ -41,7 +41,7 @@ class EventController extends Controller
 	 */
 	public function create()
 	{
-		//
+		return Inertia::render('Events/Create');
 	}
 
 
@@ -50,7 +50,13 @@ class EventController extends Controller
 	 */
 	public function store(Request $request)
 	{
-		//
+		$validated = $request->validate([
+		]);
+
+		$event = Event::create($validated);
+
+		return redirect()->route('events.show', ['event' => $event])
+			->with('message', 'Event created successfully.');
 	}
 
 
@@ -66,7 +72,7 @@ class EventController extends Controller
 		$last = &$breadcrumbs[array_key_last($breadcrumbs)];
 		$last[ 'title' ] = $event->name;
 
-		return Inertia::render('EventView', [
+		return Inertia::render('Events/Show', [
 			'event' => $event,
 			'breadcrumbs' => $breadcrumbs
 		]);
@@ -78,7 +84,8 @@ class EventController extends Controller
 	 */
 	public function edit(Event $event)
 	{
-		//
+		$event->loadMissing(['city', 'state', 'country']);
+		return Inertia::render('Events/Edit', ['event' => $event]);
 	}
 
 
@@ -87,8 +94,13 @@ class EventController extends Controller
 	 */
 	public function update(Request $request, Event $event)
 	{
-		//
-		return redirect()->route('dashboard');
+		$validated = $request->validate([
+		]);
+
+		$event->update($validated);
+
+		return redirect()->route('events.show', ['event' => $event])
+			->with('message', 'Event updated successfully.');
 	}
 
 
@@ -97,7 +109,29 @@ class EventController extends Controller
 	 */
 	public function destroy(Event $event)
 	{
-		//
-		return redirect()->route('dashboard');
+		return redirect()->route('events.index');
 	}
 }
+
+
+
+
+/**
+ * 
+public function show(Product $product)
+{
+		$history = session()->get('breadcrumb_history', []);
+
+		if (!empty($history)) {
+				// Find the last element (current page) and update its title with model data
+				$lastKey = array_key_last($history);
+				if ($history[$lastKey]['name'] === 'products.show') {
+						$history[$lastKey]['title'] = $product->name;
+						session()->put('breadcrumb_history', $history);
+				}
+		}
+
+		return view('products.show', compact('product'));
+}
+ * 
+ */

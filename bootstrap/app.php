@@ -10,9 +10,9 @@ use Illuminate\Http\Middleware\AddLinkHeadersForPreloadedAssets;
 
 return Application::configure(basePath: dirname(__DIR__))
     ->withRouting(
-        web: __DIR__.'/../routes/web.php',
-        api: __DIR__.'/../routes/api.php',
-        commands: __DIR__.'/../routes/console.php',
+        web: __DIR__ . '/../routes/web.php',
+        api: __DIR__ . '/../routes/api.php',
+        commands: __DIR__ . '/../routes/console.php',
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
@@ -33,3 +33,45 @@ return Application::configure(basePath: dirname(__DIR__))
     ->withExceptions(function (Exceptions $exceptions): void {
         //
     })->create();
+
+
+
+/***
+ *
+return Application::configure(basePath: dirname(__DIR__))
+->withRouting(
+    web: __DIR__.'/../routes/web.php',
+    commands: __DIR__.'/../routes/console.php',
+    health: '/up',
+)
+->withMiddleware(function (Middleware $middleware) {
+    // Append your breadcrumb middleware to the web group
+    $middleware->web(append: [
+        BreadcrumbMiddleware::class,
+    ]);
+})
+->withExceptions(function (Exceptions $exceptions) {
+    //
+})->create();
+
+
+#######
+
+
+return Application::configure( someStack: true )
+    ->withRouting(
+        web: __DIR__.'/../routes/web.php',
+        commands: __DIR__.'/../routes/console.php',
+        health: '/up',
+    )
+    ->withMiddleware(function (Middleware $middleware) {
+        // Appends the tracker to the default 'web' group middleware stack
+        $middleware->web(append: [
+            TrackBreadcrumbs::class,
+        ]);
+    })->create();
+
+
+
+ * 
+ */

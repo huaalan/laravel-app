@@ -24,7 +24,7 @@ export function Breadcrumbs({
                             const isLast = index === breadcrumbs.length - 1;
                             return (
                                 <Fragment key={index}>
-                                    <BreadcrumbItem>
+                                    <BreadcrumbItem className="text-sm">
                                         {isLast ? (
                                             <BreadcrumbPage>
                                                 {item.title}

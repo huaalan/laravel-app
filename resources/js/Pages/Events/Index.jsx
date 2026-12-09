@@ -1,6 +1,6 @@
 import { Breadcrumbs } from '@/components/breadcrumbs';
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout';
-import { Head } from '@inertiajs/react';
+import { Head, Link } from '@inertiajs/react';
 import {
 	Table,
 	TableBody,
@@ -29,7 +29,9 @@ export default function EventList({ events, breadcrumbs }) {
 						<div className="flex gap-1">
 						</div>
 						<div>
-							<Button type="button">Create</Button>
+							<Button asChild variant="outline">
+								<Link href={route('events.create')}>Create</Link>
+							</Button>
 						</div>
 					</div>
 					<Table className="w-full">
